@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #ff3d7f, #ff9fcf);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* Main box */
+.container {
+  background: rgba(255,255,255,0.18);
+  padding: 28px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 360px;
+}
+
+/* Heartbeat + heartbreak name */
+.name {
+  font-size: 30px;
+  font-weight: 900;
+  color: white;
+  animation: heartbeat 1.4s infinite;
+  position: relative;
+  display: inline-block;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Crack effect */
+.name::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: rgba(255,255,255,0.6);
+  left: 50%;
+  top: 0;
+  transform: rotate(12deg);
+  animation: crack 4s infinite;
+}
+
+@keyframes crack {
+  0%, 70% { opacity: 0; }
+  75%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+h1 {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 28px;
+}
+
+.buttons {
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #00ffb3;
+  color: black;
+}
+
+#noBtn {
+  background: #ff2e63;
+  color: white;
+  position: absolute;
+  right: 0;
+}
+
+/* Celebration */
+#celebrate {
+  display: none;
+  color: white;
+}
+
+#celebrate h2 {
+  font-size: 30px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.graffiti {
+  position: absolute;
+  font-size: 28px;
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hindi Romantic Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/13/audio_9b28d8f1c4.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="main">
+  <div class="name">HIMAKSHI 👑</div>
+  <h1>WILL YOU BE MY VALENTINE? 💘</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😜</button>
+  </div>
+</div>
+
+<div id="celebrate">
+  <h2>I KNEW YOU LOVE ME 💃🔥</h2>
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="220">
+</div>
+
+<script>
+// Floating hearts
+for (let i = 0; i < 40; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+}
+
+// NO button escape
+const noBtn = document.getElementById("noBtn");
+function moveNo() {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 120 - 60;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// YES click
+document.getElementById("yesBtn").onclick = () => {
+  document.getElementById("music").play();
+  document.getElementById("main").style.display = "none";
+  document.getElementById("celebrate").style.display = "block";
+
+  for (let i = 0; i < 25; i++) {
+    const g = document.createElement("div");
+    g.className = "graffiti";
+    g.innerHTML = ["💔","💖","🔥","🎉","💃","👑"][Math.floor(Math.random()*6)];
+    g.style.left = Math.random() * 100 + "vw";
+    g.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(g);
+  }
+};
+
+// Enable music on first touch (mobile)
+document.body.addEventListener("touchstart", () => {
+  document.getElementById("music").play();
+}, { once: true });
+</script>
+
+</body>
+</html>
